@@ -16,7 +16,7 @@ class Settings:
     APP_ENV: str = os.getenv("APP_ENV", "development")
 
     CORS_ORIGINS: list[str] = [
-        origin.strip()
+        origin.strip().rstrip("/")
         for origin in os.getenv(
             "CORS_ORIGINS",
             "http://localhost:5173,http://127.0.0.1:5173,http://localhost:3000",
