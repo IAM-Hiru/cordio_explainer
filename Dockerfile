@@ -18,6 +18,9 @@ COPY backend/ ./backend/
 COPY ml/ ./ml/
 COPY reports/.gitkeep ./reports/.gitkeep
 
+# Verify saved model and SHAP background load cleanly with installed ML libraries
+RUN python -c "from backend.main import load_ml_artifacts; load_ml_artifacts(); print('ML artifacts verified OK')"
+
 EXPOSE 8000
 
 CMD ["sh", "-c", "uvicorn backend.main:app --host 0.0.0.0 --port ${PORT:-8000}"]
