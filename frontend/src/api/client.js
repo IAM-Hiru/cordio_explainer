@@ -1,6 +1,13 @@
 import axios from 'axios';
 
-const BASE_URL = (import.meta.env.VITE_API_BASE_URL || '').trim().replace(/\/+$/, '');
+function normalizeBaseUrl(raw) {
+  const trimmed = (raw || '').trim().replace(/\/+$/, '');
+  if (!trimmed) return '';
+  if (/^https?:\/\//i.test(trimmed)) return trimmed;
+  return `https://${trimmed}`;
+}
+
+const BASE_URL = normalizeBaseUrl(import.meta.env.VITE_API_BASE_URL);
 
 export const api = axios.create({
   baseURL: BASE_URL,
@@ -22,6 +29,20 @@ export function extractApiError(err, fallback = 'An unexpected error occurred.')
       return detail.map((d) => d.msg || JSON.stringify(d)).join(' | ');
     }
     return String(detail);
+  }
+  if (!err?.response) {
+    const host = typeof window !== 'undefined' ? window.location.hostname : '';
+    const isLocal = host === 'localhost' || host === '127.0.0.1';
+    if (!isLocal && !BASE_URL) {
+      return 'Backend API URL (VITE_API_BASE_URL) is not set in Vercel Environment Variables.';
+    }
+    if (!isLocal && /^http:\/\/(localhost|127\.0\.0\.1)/i.test(BASE_URL)) {
+      return 'Frontend is pointing to localhost instead of your live Render URL. Update VITE_API_BASE_URL in Vercel and redeploy.';
+    }
+    if (err?.code === 'ECONNABORTED') {
+      return 'The server is waking up from sleep. Please wait a few seconds and try again.';
+    }
+    return 'Unable to reach the backend server. Please verify Render is live and wait ~30s if it is waking from sleep.';
   }
   return err?.message || fallback;
 }
