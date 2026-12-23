@@ -1,0 +1,68 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-primary: #f8fafc;
+  --bg-secondary: #f1f5f9;
+  --card-bg: #ffffff;
+  --card-border: #e2e8f0;
+  --text-primary: #0a192f;
+  --text-secondary: #475569;
+  --accent-primary: #0891b2;
+  --chart-grid: #e2e8f0;
+  --chart-axis: #475569;
+  --tooltip-bg: #ffffff;
+  --tooltip-border: #cbd5e1;
+  --tooltip-text: #0a192f;
+}
+
+.dark {
+  --bg-primary: #050d1a;
+  --bg-secondary: #0a192f;
+  --card-bg: #0f2744;
+  --card-border: #1e3a5f;
+  --text-primary: #f8fafc;
+  --text-secondary: #cbd5e1;
+  --accent-primary: #22d3ee;
+  --chart-grid: #1e3a5f;
+  --chart-axis: #cbd5e1;
+  --tooltip-bg: #0a192f;
+  --tooltip-border: #22d3ee;
+  --tooltip-text: #f8fafc;
+}
+
+@layer base {
+  html {
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+  }
+
+  body {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    transition: background-color 200ms ease, color 200ms ease;
+  }
+}
+
+@layer components {
+  .card-surface {
+    background-color: var(--card-bg);
+    border: 1px solid var(--card-border);
+    @apply rounded-2xl shadow-sm transition-colors duration-200;
+  }
+
+  .card-muted {
+    background-color: var(--bg-secondary);
+    border: 1px solid var(--card-border);
+    @apply rounded-xl transition-colors duration-200;
+  }
+
+  .input-field {
+    background-color: var(--card-bg);
+    border: 1px solid var(--card-border);
+    color: var(--text-primary);
+    @apply w-full rounded-xl px-3.5 py-2.5 text-sm placeholder:text-slate-400 dark:placeholder:text-slate-500 transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-cyan-500;
+  }
+}
